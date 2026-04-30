@@ -5,33 +5,60 @@
 
 ---
 
-## 🚀 Core Features
+## 🚀 Key Features
 
 ### 💎 Premium User Experience
 *   **Aesthetic UI**: A state-of-the-art interface featuring **Glassmorphism**, frosted blur effects, and dynamic glowing background animations.
-*   **Adaptive Transitions**: Optimized layout dimensions with synchronized component heights to ensure a smooth, scroll-free dashboard experience.
-*   **Interactive Feedback**: Real-time toast notifications (via `react-hot-toast`) for every action—from upload progress to registry synchronization.
+*   **Adaptive Transitions**: Optimized layout dimensions with synchronized component heights for a smooth, scroll-free experience.
+*   **Interactive Feedback**: Real-time toast notifications for every action—upload, download, refresh, and delete.
 
 ### 📁 Intelligent Asset Management
-*   **High-Speed Uploads**: A professional drag-and-drop zone supporting high-speed synchronization with AWS S3.
+*   **High-Speed Uploads**: Professional drag-and-drop zone with real-time state synchronization.
 *   **Smart Registry**: A live-updating file explorer with real-time **Search** functionality.
-*   **Advanced Sorting**: Multi-criteria sorting logic allowing users to organize assets by **Name, Date, or File Size** with toggleable ASC/DESC orders.
-*   **Secure Downloads**: On-demand generation of S3 Pre-signed URLs for secure, temporary access to cloud assets.
+*   **Advanced Sorting**: Organize assets by **Name, Date, or File Size** with toggleable ASC/DESC orders.
+*   **Secure Operations**: Secure file removal and on-demand S3 Pre-signed URL generation for protected downloads.
 
 ### 🛡️ Enterprise-Grade Backend
-*   **AWS S3 Integration**: Leverages the power of Amazon Simple Storage Service (S3) for scalable, 99.999999999% durable storage.
-*   **Modular Architecture**: Cleanly separated controllers, routes, and S3 configurations for maximum maintainability.
-*   **Security Focused**: Implemented comprehensive `.gitignore` protection and environment-based configuration to secure sensitive AWS credentials.
+*   **AWS S3 Integration**: Scalable, high-durability storage using Amazon Simple Storage Service.
+*   **Modular Architecture**: Cleanly separated logic for routes, controllers, and cloud configurations.
+*   **Security Focused**: Comprehensive protection for environment variables and AWS credentials.
 
 ---
 
 ## 🛠️ Technical Stack
 
-*   **Frontend**: React 19, Tailwind CSS (v4), React Icons (Lucide/Heroicons).
-*   **Backend**: Node.js, Express.
-*   **Cloud Infrastructure**: Amazon Web Services (AWS S3).
-*   **State & Feedback**: React Hooks, React Hot Toast.
-*   **Styling**: Custom CSS Modules with Glassmorphic design tokens.
+| Category | Technology |
+| :--- | :--- |
+| **Frontend** | React 19, Tailwind CSS (v4), React Icons (Lucide) |
+| **Backend** | Node.js, Express |
+| **Cloud Storage** | Amazon Web Services (AWS S3) |
+| **State Management** | React Hooks, React Hot Toast |
+| **Build Tools** | Vite, NPM |
+
+---
+
+## 📂 Project Structure
+
+```text
+CloudSync/
+├── backend/
+│   ├── config/            # S3 and environment configurations
+│   ├── controllers/       # Business logic (upload, download, delete)
+│   ├── Routes/            # API endpoint definitions
+│   ├── index.js           # Server entry point
+│   └── package.json
+├── frontend/
+│   ├── public/            # Static assets
+│   ├── src/
+│   │   ├── components/    # Modular UI components (Upload, Download)
+│   │   ├── App.jsx        # Main application layout and tabs
+│   │   ├── index.css      # Global styles and Glassmorphic tokens
+│   │   └── main.jsx       # React entry point
+│   ├── package.json
+│   └── vite.config.js
+├── .gitignore             # Security rules for Git
+└── README.md              # Project documentation
+```
 
 ---
 
@@ -42,7 +69,7 @@
     git clone https://github.com/varun1976/CloudSync.git
     ```
 2.  **Configure Environment**:
-    Create a `.env` file in the `/backend` directory with your AWS credentials:
+    Create a `.env` file in the `/backend` directory:
     ```env
     PORT=5000
     AWS_REGION=your-region
