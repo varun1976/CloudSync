@@ -87,8 +87,8 @@ function App() {
             <span className={`w-3 h-3 rounded-full transition-colors duration-500 ${isS3Connected ? 'bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.5)]' : 'bg-red-500 shadow-[0_0_10px_rgba(239,44,44,0.5)]'}`} />
             {isS3Connected ? 'S3 Connected' : 'S3 Not Connected'}
           </div>
-          <div className={`flex items-center gap-2 transition-all duration-500 ${isS3Connected ? 'opacity-100' : 'opacity-40 line-through decoration-red-500/50'}`}>
-            <HiOutlineShieldCheck className={`${isS3Connected ? 'text-blue-500' : 'text-gray-500'} text-sm`} />
+          <div className={`flex items-center gap-2 transition-all duration-500 ${isS3Connected ? 'opacity-100' : 'opacity-65 line-through decoration-red-500/100'}`}>
+            <HiOutlineShieldCheck className={`${isS3Connected ? 'text-blue-500' : 'text-gray-500'} text-lg`} />
             AES-256 Encrypted
           </div>
         </div>
