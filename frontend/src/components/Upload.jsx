@@ -46,7 +46,7 @@ export default function Upload() {
     <div className="flex flex-col items-center justify-center animate-in fade-in zoom-in duration-500">
       <div className="w-full text-center space-y-4">
         <div className="flex flex-col items-center">
-          <div className="w-16 h-16 bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-4 border border-indigo-500/20 animate-float">
+          <div className="w-14 h-14 bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-2 border border-indigo-500/20 animate-float">
             <LuCloudUpload className="text-3xl text-indigo-400" />
           </div>
           <h2 className="text-2xl font-bold text-white mb-1">Cloud Upload</h2>
@@ -64,7 +64,7 @@ export default function Upload() {
           />
           
           <div className={`
-            cursor-pointer border-2 border-dashed rounded-3xl p-10 transition-all duration-300
+            cursor-pointer border-2 border-dashed rounded-3xl p-8 transition-all duration-300
             ${file 
               ? "border-indigo-500 bg-indigo-500/5" 
               : "border-white/10 bg-white/5 hover:border-indigo-500/50 hover:bg-white/[0.07]"}
@@ -99,7 +99,7 @@ export default function Upload() {
           onClick={uploadFile}
           disabled={loading || !file}
           className={`
-            w-full py-4 rounded-xl font-bold text-lg transition-all duration-300 transform
+            w-full py-3 rounded-xl font-bold text-lg transition-all duration-300 transform
             ${loading || !file
               ? "bg-gray-800 text-gray-500 cursor-not-allowed"
               : "bg-indigo-600 text-white hover:bg-indigo-500 hover:scale-[1.01] active:scale-[0.99] cursor-pointer shadow-xl shadow-indigo-600/20"}

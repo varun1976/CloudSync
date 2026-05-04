@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Upload from "./components/Upload.jsx";
 import Download from "./components/download.jsx";
 import { Toaster } from 'react-hot-toast';
@@ -7,6 +7,24 @@ import { RiCloudLine } from "react-icons/ri";
 
 function App() {
   const [activeTab, setActiveTab] = useState("upload");
+  const [isS3Connected, setIsS3Connected] = useState(false);
+
+  useEffect(() => {
+    const checkS3Status = async () => {
+      try {
+        const res = await fetch("http://localhost:5000/status");
+        const data = await res.json();
+        setIsS3Connected(data.connected);
+      } catch (err) {
+        setIsS3Connected(false);
+      }
+    };
+
+    checkS3Status();
+    // Re-check every 30 seconds
+    const interval = setInterval(checkS3Status, 30000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="relative min-h-screen w-full bg-[#030712] overflow-hidden flex items-center justify-center p-4">
@@ -16,7 +34,7 @@ function App() {
       
       <div className="relative z-10 w-full max-w-3xl">
         {/* Header Section */}
-        <div className="text-center mb-6">
+        <div className="text-center mb-4">
           <h1 className="text-4xl font-bold tracking-tight bg-gradient-to-r from-indigo-400 via-white to-purple-400 bg-clip-text text-transparent mb-2 flex items-center justify-center gap-3">
             <RiCloudLine className="text-indigo-400" /> CloudSync
           </h1>
@@ -26,7 +44,7 @@ function App() {
         </div>
 
         {/* Main Interface */}
-        <div className="glass rounded-[2rem] shadow-2xl overflow-hidden h-[580px] flex flex-col">
+        <div className="glass rounded-[2rem] shadow-2xl overflow-hidden h-[540px] flex flex-col">
 
           {/* Navigation Tabs */}
           <div className="flex p-3 gap-2 bg-white/5 border-b border-white/10">
@@ -64,13 +82,13 @@ function App() {
         </div>
 
         {/* Footer Info */}
-        <div className="mt-6 flex justify-center gap-6 text-[10px] text-gray-500 uppercase tracking-widest font-bold">
+        <div className="mt-4 flex justify-center gap-6 text-[10px] text-gray-500 uppercase tracking-widest font-bold">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-green-500" />
-            S3 Connected
+            <span className={`w-3 h-3 rounded-full transition-colors duration-500 ${isS3Connected ? 'bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.5)]' : 'bg-red-500 shadow-[0_0_10px_rgba(239,44,44,0.5)]'}`} />
+            {isS3Connected ? 'S3 Connected' : 'S3 Not Connected'}
           </div>
-          <div className="flex items-center gap-2">
-            <HiOutlineShieldCheck className="text-blue-500 text-xs" />
+          <div className={`flex items-center gap-2 transition-all duration-500 ${isS3Connected ? 'opacity-100' : 'opacity-40 line-through decoration-red-500/50'}`}>
+            <HiOutlineShieldCheck className={`${isS3Connected ? 'text-blue-500' : 'text-gray-500'} text-sm`} />
             AES-256 Encrypted
           </div>
         </div>

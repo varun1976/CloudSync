@@ -12,8 +12,13 @@ export default function Download() {
     fetch("http://localhost:5000/files")
       .then((res) => res.json())
       .then((data) => {
-        setFiles(data);
-        if (showToast) toast.success("Registry synchronized");
+        if (Array.isArray(data)) {
+          setFiles(data);
+          if (showToast) toast.success("Registry synchronized");
+        } else {
+          setFiles([]);
+          if (showToast) toast.error("Cloud registry unavailable");
+        }
       })
       .catch((err) => {
         console.error("Error fetching files:", err);
@@ -73,7 +78,7 @@ export default function Download() {
   return (
     <div className="flex flex-col h-full animate-in fade-in slide-in-from-right-8 duration-500">
       {/* Search and Sort Bar */}
-      <div className="space-y-4 mb-6">
+      <div className="space-y-4 mb-4">
         <div className="relative group">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
             <LuSearch className="text-gray-500 group-focus-within:text-indigo-400 transition-colors text-base" />
@@ -83,7 +88,7 @@ export default function Download() {
             placeholder="Search assets..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-4 py-4 
+            className="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-4 py-3 
             focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all text-sm placeholder-gray-500"
           />
         </div>
@@ -133,11 +138,18 @@ export default function Download() {
       {/* File Registry List */}
       <div className="flex-1 flex flex-col min-h-0">
         {filteredFiles.length === 0 ? (
-          <div className="flex-1 flex flex-col items-center justify-center text-gray-500 space-y-4">
-            <div className="text-6xl opacity-20">
+          <div className="flex-1 min-h-[300px] flex flex-col items-center justify-center text-gray-500 space-y-4 animate-in fade-in duration-700">
+            <div className="text-6xl opacity-10">
               <LuFile className="mx-auto" />
             </div>
-            <p className="text-sm font-medium">{searchTerm ? "No matches" : "Storage empty"}</p>
+            <div className="text-center">
+              <p className="text-sm font-bold uppercase tracking-widest opacity-40">
+                {searchTerm ? "No matches found" : "Registry Empty"}
+              </p>
+              <p className="text-[10px] mt-1 opacity-30">
+                {searchTerm ? "Try a different search term" : "No assets discovered in cloud storage"}
+              </p>
+            </div>
           </div>
         ) : (
           <div className="flex-1 space-y-3 overflow-y-auto pr-2 custom-scrollbar">
@@ -145,10 +157,10 @@ export default function Download() {
             {filteredFiles.map((file) => (
               <div
                 key={file.name}
-                className="group flex items-center justify-between bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 hover:border-white/10 rounded-2xl p-4 transition-all duration-300"
+                className="group flex items-center justify-between bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 hover:border-white/10 rounded-2xl p-3 transition-all duration-300"
               >
                 <div className="flex items-center gap-4 min-w-0">
-                  <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">
+                  <div className="w-10 h-10 bg-white/5 rounded-2xl flex items-center justify-center text-xl group-hover:scale-105 transition-transform">
                     <LuFile className="text-indigo-400" />
                   </div>
                   <div className="min-w-0">
