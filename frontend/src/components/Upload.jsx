@@ -64,7 +64,7 @@ export default function Upload() {
           />
           
           <div className={`
-            cursor-pointer border-2 border-dashed rounded-3xl p-8 transition-all duration-300
+            cursor-pointer border-2 border-dashed rounded-3xl p-5 sm:p-8 transition-all duration-300
             ${file 
               ? "border-indigo-500 bg-indigo-500/5" 
               : "border-white/10 bg-white/5 hover:border-indigo-500/50 hover:bg-white/[0.07]"}
@@ -73,20 +73,20 @@ export default function Upload() {
               {!file ? (
                 <>
                   <div className="flex justify-center">
-                    <LuFileUp className="text-4xl opacity-50 group-hover:opacity-100 transition-opacity text-indigo-400" />
+                    <LuFileUp className="text-3xl sm:text-4xl opacity-50 group-hover:opacity-100 transition-opacity text-indigo-400" />
                   </div>
-                  <p className="text-gray-300 font-semibold text-lg">
+                  <p className="text-gray-300 font-semibold text-base sm:text-lg">
                     <span className="text-indigo-400">Click to browse</span> or drag & drop
                   </p>
-                  <p className="text-xs text-gray-500">Up to 500MB</p>
+                  <p className="text-[10px] sm:text-xs text-gray-500">Up to 500MB</p>
                 </>
               ) : (
                 <div className="flex flex-col items-center animate-in slide-in-from-bottom-4 duration-300">
-                  <div className="bg-indigo-500/20 text-indigo-400 p-3 rounded-xl mb-3">
-                    <LuCircleCheck className="text-2xl" />
+                  <div className="bg-indigo-500/20 text-indigo-400 p-2 sm:p-3 rounded-xl mb-2 sm:mb-3">
+                    <LuCircleCheck className="text-xl sm:text-2xl" />
                   </div>
-                  <p className="text-white font-bold text-xl truncate max-w-md">{file.name}</p>
-                  <p className="text-indigo-400 font-mono text-sm mt-1">
+                  <p className="text-white font-bold text-lg sm:text-xl truncate max-w-[200px] sm:max-w-md">{file.name}</p>
+                  <p className="text-indigo-400 font-mono text-xs sm:text-sm mt-1">
                     {(file.size / (1024 * 1024)).toFixed(2)} MB
                   </p>
                 </div>

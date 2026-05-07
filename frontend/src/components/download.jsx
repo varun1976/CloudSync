@@ -89,12 +89,12 @@ export default function Download() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-4 py-3 
-            focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all text-sm placeholder-gray-500"
+            focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all text-base sm:text-sm placeholder-gray-500"
           />
         </div>
 
-        <div className="flex items-center justify-between">
-          <div className="flex gap-2 bg-white/5 p-1 rounded-xl border border-white/10">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex flex-wrap gap-2 bg-white/5 p-1 rounded-xl border border-white/10 w-full sm:w-auto">
             {[
               { id: 'name', icon: <LuTextCursorInput />, label: 'Name' },
               { id: 'date', icon: <LuCalendarDays />, label: 'Date' },
@@ -103,7 +103,7 @@ export default function Download() {
               <button
                 key={option.id}
                 onClick={() => setSortBy(option.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all duration-300 cursor-pointer
+                className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-[10px] sm:text-xs font-bold transition-all duration-300 cursor-pointer
                   ${sortBy === option.id 
                     ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/20" 
                     : "text-gray-400 hover:text-white hover:bg-white/5"}`}
@@ -114,15 +114,15 @@ export default function Download() {
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center justify-between w-full sm:w-auto gap-3">
             <button
               onClick={() => setSortOrder(sortOrder === "asc" ? "desc" : "asc")}
-              className="bg-white/5 border border-white/10 rounded-xl px-4 py-2 text-xs font-bold hover:bg-white/10 transition cursor-pointer text-indigo-400"
+              className="flex-1 sm:flex-none bg-white/5 border border-white/10 rounded-xl px-4 py-2 text-xs font-bold hover:bg-white/10 transition cursor-pointer text-indigo-400"
             >
               {sortOrder === "asc" ? "ASC ↑" : "DESC ↓"}
             </button>
 
-            <div className="w-px h-6 bg-white/10 mx-1" />
+            <div className="hidden sm:block w-px h-6 bg-white/10 mx-1" />
 
             <button 
               onClick={() => fetchFiles(true)}
@@ -157,42 +157,42 @@ export default function Download() {
             {filteredFiles.map((file) => (
               <div
                 key={file.name}
-                className="group flex items-center justify-between bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 hover:border-white/10 rounded-2xl p-3 transition-all duration-300"
+                className="group flex items-center justify-between bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 hover:border-white/10 rounded-2xl p-2 sm:p-3 transition-all duration-300 gap-3"
               >
-                <div className="flex items-center gap-4 min-w-0">
-                  <div className="w-10 h-10 bg-white/5 rounded-2xl flex items-center justify-center text-xl group-hover:scale-105 transition-transform">
+                <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+                  <div className="shrink-0 w-9 h-9 sm:w-10 sm:h-10 bg-white/5 rounded-xl sm:rounded-2xl flex items-center justify-center text-lg group-hover:scale-105 transition-transform">
                     <LuFile className="text-indigo-400" />
                   </div>
-                  <div className="min-w-0">
-                    <h3 className="text-white font-medium truncate text-sm" title={file.name}>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-white font-medium truncate text-xs sm:text-sm" title={file.name}>
                       {file.name}
                     </h3>
-                    <div className="flex items-center gap-3 mt-1">
-                      <span className="text-xs text-gray-500 font-mono">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-1">
+                      <span className="text-[10px] sm:text-xs text-gray-500 font-mono">
                         {(file.size / (1024 * 1024)).toFixed(2)} MB
                       </span>
-                      <span className="w-1 h-1 rounded-full bg-gray-800" />
-                      <span className="text-xs text-gray-500">
+                      <span className="hidden sm:block w-1 h-1 rounded-full bg-gray-800" />
+                      <span className="text-[10px] sm:text-xs text-gray-500">
                         {new Date(file.lastModified).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}
                       </span>
                     </div>
                   </div>
                 </div>
 
-                <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-all transform translate-x-2 group-hover:translate-x-0">
+                <div className="flex gap-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all transform translate-x-0 md:translate-x-2 md:group-hover:translate-x-0">
                   <button
                     onClick={() => downloadFile(file.name)}
-                    className="p-3 bg-indigo-500 hover:bg-indigo-400 rounded-xl shadow-lg shadow-indigo-500/10 transition cursor-pointer flex items-center justify-center"
+                    className="p-2.5 sm:p-3 bg-indigo-500 hover:bg-indigo-400 rounded-xl shadow-lg shadow-indigo-500/10 transition cursor-pointer flex items-center justify-center"
                     title="Download"
                   >
-                    <LuDownload className="text-sm text-white" />
+                    <LuDownload className="text-xs sm:text-sm text-white" />
                   </button>
                   <button
                     onClick={() => deleteFile(file.name)}
-                    className="p-3 bg-red-500/80 hover:bg-red-500 rounded-xl shadow-lg shadow-red-500/10 transition cursor-pointer flex items-center justify-center"
+                    className="p-2.5 sm:p-3 bg-red-500/80 hover:bg-red-500 rounded-xl shadow-lg shadow-red-500/10 transition cursor-pointer flex items-center justify-center"
                     title="Delete"
                   >
-                    <LuTrash2 className="text-sm text-white" />
+                    <LuTrash2 className="text-xs sm:text-sm text-white" />
                   </button>
                 </div>
               </div>
